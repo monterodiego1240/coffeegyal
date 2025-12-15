@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffe Gyal | Café de Especialidad & Repostería</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. VARIABLES Y CONFIGURACIÓN BASE
+           ========================================= */
+        :root {
+            --bg-color: #fdfbf7;      
+            --text-color: #4b3832;    
+            --accent-color: #d4a373;  
+            --secondary-bg: #f3e9dc;  
+            --white: #ffffff;
+            --shadow-soft: 0 10px 30px rgba(75, 56, 50, 0.08);
+            --shadow-hover: 0 15px 35px rgba(75, 56, 50, 0.15);
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-title);
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        /* Animación Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Títulos de Sección */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 2.8rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        /* =========================================
+           2. NAVEGACIÓN
+           ========================================= */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-color);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent-color); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Menú Hamburguesa (Por defecto oculto en PC) */
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text-color);
+        }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        #inicio {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        #inicio h1 {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInDown 1.5s ease;
+        }
+
+        #inicio p {
+            font-size: 1.3rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .btn-cta {
+            padding: 15px 35px;
+            border: 2px solid #fff;
+            color: #fff;
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-cta:hover {
+            background-color: #fff;
+            color: var(--text-color);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================
+           4. SOBRE NOSOTROS
+           ========================================= */
+        #nosotros {
+            padding: 100px 10%;
+            background-color: var(--bg-color);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .nosotros-texto h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        .nosotros-texto p {
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #6d5d55;
+        }
+
+        .nosotros-img {
+            position: relative;
+        }
+
+        .nosotros-img img {
+            border-radius: 4px;
+            box-shadow: 15px 15px 0px var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nosotros-img:hover img {
+            transform: translate(-5px, -5px);
+            box-shadow: 20px 20px 0px var(--accent-color);
+        }
+
+        /* =========================================
+           5. MENÚ
+           ========================================= */
+        #menu {
+            padding: 100px 5%;
+            background-color: var(--secondary-bg);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .producto-card {
+            background: var(--white);
+            padding: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .img-container {
+            overflow: hidden;
+            height: 220px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .producto-card:hover .img-container img {
+            transform: scale(1.1);
+        }
+
+        .producto-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .producto-card p {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 15px;
+            min-height: 40px; 
+        }
+
+        .precio {
+            font-family: var(--font-title);
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: block;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        /* =========================================
+           6. GALERÍA
+           ========================================= */
+        #galeria {
+            padding: 100px 5%;
+            background-color: var(--bg-color);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .galeria-item {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(80%);
+        }
+
+        /* =========================================
+           7. CONTACTO
+           ========================================= */
+        #contacto {
+            padding: 100px 10%;
+            background-color: var(--secondary-bg);
+        }
+
+        .contacto-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--white);
+            padding: 50px;
+            box-shadow: var(--shadow-soft);
+            border-radius: 4px;
+        }
+
+        .info-col h3 { font-size: 2rem; margin-bottom: 20px; color: var(--text-color); }
+        .info-col p { margin-bottom: 20px; color: #666; }
+        
+        .contact-item { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        
+        .btn-whatsapp {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+        .btn-whatsapp:hover { background-color: #128C7E; transform: scale(1.05); }
+
+        .form-col form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group { position: relative; }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            resize: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-bottom-color: var(--accent-color);
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            color: #999;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .form-group input:focus ~ label,
+        .form-group input:valid ~ label,
+        .form-group textarea:focus ~ label,
+        .form-group textarea:valid ~ label {
+            top: -15px;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+        }
+
+        .btn-enviar {
+            background-color: var(--text-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--accent-color);
+        }
+
+        .mapa-container {
+            margin-top: 50px;
+            height: 350px;
+            width: 100%;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%) contrast(1.2);
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.95);
+            backdrop-filter: blur(5px);
+        }
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 900px;
+            border: 4px solid #fff;
+            animation: zoomIn 0.4s;
+        }
+        @keyframes zoomIn { from {transform:scale(0)} to {transform:scale(1)} }
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close:hover { color: var(--accent-color); }
+
+        footer {
+            background-color: var(--text-color);
+            color: #ddd;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+        footer p span { color: var(--accent-color); }
+
+        /* =========================================
+           8. RESPONSIVE MEDIA QUERIES (MEJORADO)
+           ========================================= */
+        
+        /* Tablets y Pantallas pequeñas (Hasta 900px) */
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed; /* Cambiado a fixed para cubrir toda la pantalla */
+                right: 0;
+                height: 100vh;
+                top: 0; /* Desde arriba del todo */
+                background-color: var(--bg-color);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 60%; /* Ancho del menú desplegable */
+                transform: translateX(100%);
+                transition: transform 0.4s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                z-index: 999;
+            }
+            
+            .nav-links.nav-active {
+                transform: translateX(0%);
+            }
+            
+            .burger { 
+                display: block; 
+                z-index: 1001; /* Asegura que la hamburguesa esté sobre el menú */
+            }
+
+            #nosotros { 
+                grid-template-columns: 1fr; 
+                padding: 60px 5%;
+            }
+            
+            .contacto-wrapper { 
+                grid-template-columns: 1fr; 
+                padding: 30px; 
+            }
+            
+            #inicio h1 { font-size: 3.5rem; }
+            
+            /* Ajustar secciones para menos padding vertical */
+            #menu, #galeria, #contacto {
+                padding: 60px 5%;
+            }
+        }
+
+        /* Celulares (Hasta 600px) */
+        @media (max-width: 600px) {
+            .nav-links {
+                width: 100%; /* Menú ocupa toda la pantalla en celular */
+            }
+
+            #inicio h1 { 
+                font-size: 2.5rem; 
+            }
+            
+            #inicio p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 { 
+                font-size: 2rem; 
+            }
+
+            /* Forzar columnas de 1 sola fila en celular */
+            .menu-grid, .galeria-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nosotros-img img {
+                 box-shadow: 10px 10px 0px var(--accent-color);
+            }
+            
+            .form-col {
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Coffe Gyal</div>
+        <div class="nav-links" id="navLinks">
+            <a href="#inicio" onclick="toggleMenu()">Inicio</a>
+            <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
+            <a href="#menu" onclick="toggleMenu()">Menú</a>
+            <a href="#galeria" onclick="toggleMenu()">Galería</a>
+            <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+        </div>
+        <div class="burger" onclick="toggleMenu()">
+            ☰
+        </div>
+    </nav>
+
+    <header id="inicio">
+        <h1>Coffe Gyal</h1>
+        <p>Tradición y Vanguardia en cada taza</p>
+        <a href="#menu" class="btn-cta">Descubrir Sabores</a>
+    </header>
+
+    <section id="nosotros" class="reveal">
+        <div class="nosotros-texto">
+            <h2>Nuestra Esencia</h2>
+            <p>
+                Bienvenidos a <strong>Coffe Gyal</strong>. Nacimos del sueño de crear un espacio donde el tiempo parece detenerse. No somos solo una cafetería, somos un refugio para aquellos que buscan inspiración en el aroma del café recién tostado.
+            </p>
+            <p>
+                Seleccionamos cada grano con meticulosidad, apoyando a productores locales. Creemos que cada taza cuenta una historia de tierra fértil y manos trabajadoras.
+            </p>
+            <p>
+                Nuestro diseño minimalista y vintage busca ofrecerte paz visual, permitiendo que tus sentidos se concentren en lo importante: el sabor, la compañía y el momento presente.
+            </p>
+        </div>
+        <div class="nosotros-img">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior Cafetería Vintage">
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-title reveal">
+            <h2>Menú de Autor</h2>
+            <p style="margin-top:10px; color:#666;">Selección diaria de nuestros baristas y reposteros.</p>
+        </div>
+
+        <div class="menu-grid reveal">
+            <article class="producto-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Latte Art" onclick="abrirLightbox(this)">
+                </div>
+                <h3>Latte Gyal Especial</h3>
+                <p>Mezcla secreta con notas de avellana tostada y canela.</p>
+                <span class="precio">$65.00 MXN</span>
+            </article>
+
+            <article class="producto-card">
+                <div class="img-container">
+                    <img src="images/Almendra.jpg" alt="Croissant" onclick="abrirLightbox(this)">
+                </div>
+                <h3>Croissant Almendra</h3>
+                <p>Horneado matutino. Crujiente, con relleno de crema pastelera.</p>
+                <span class="precio">$45.00 MXN</span>
+            </article>
+
+            <article class="producto-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cold Brew" onclick="abrirLightbox(this)">
+                </div>
+                <h3>Cold Brew Reserva</h3>
+                <p>Macerado 18h. Intenso, frío y con un golpe de cafeína.</p>
+                <span class="precio">$55.00 MXN</span>
+            </article>
+
+            <article class="producto-card">
+                <div class="img-container">
+                    <img src="images/moka.jpg" alt="Moka Blanco" onclick="abrirLightbox(this)">
+                </div>
+                <h3>Moka Blanco Vintage</h3>
+                <p>Chocolate blanco belga fusionado con nuestro espresso.</p>
+                <span class="precio">$70.00 MXN</span>
+            </article>
+
+            <article class="producto-card">
+                <div class="img-container">
+                    <img src="images/menu20.jpg" alt="Cheesecake" onclick="abrirLightbox(this)">
+                </div>
+                <h3>Cheesecake de Frutos</h3>
+                <p>Estilo New York con compota casera de frutos rojos.</p>
+                <span class="precio">$80.00 MXN</span>
+            </article>
+
+            <article class="producto-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Espresso" onclick="abrirLightbox(this)">
+                </div>
+                <h3>Espresso Doble</h3>
+                <p>La esencia pura de nuestro grano. Fuerte y con cuerpo.</p>
+                <span class="precio">$35.00 MXN</span>
+            </article>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <div class="section-title reveal">
+            <h2>Momentos Gyal</h2>
+        </div>
+        <div class="galeria-grid reveal">
+            <div class="galeria-item"><img src="images/galeria 1.jpg" alt="galeria1" onclick="abrirLightbox(this)"></div>
+            <div class="galeria-item"><img src="images/galeria2.jpg" alt="galeria2" onclick="abrirLightbox(this)"></div>
+            <div class="galeria-item"><img src="images/galeria3.jpg" alt="galeria3" onclick="abrirLightbox(this)"></div>
+            <div class="galeria-item"><img src="images/galeria4.jpg" alt="galeria4" onclick="abrirLightbox(this)"></div>
+            <div class="galeria-item"><img src="images/galeria5.jpg" alt="galeria5" onclick="abrirLightbox(this)"></div>
+            <div class="galeria-item"><img src="images/galeria6.jpg" alt="galeria6" onclick="abrirLightbox(this)"></div>
+        </div>
+    </section>
+
+    <section id="contacto" class="reveal">
+        <div class="section-title">
+            <h2>Contáctanos</h2>
+        </div>
+
+        <div class="contacto-wrapper">
+            <div class="info-col">
+                <h3>Visítanos</h3>
+                <p>Ya sea para trabajar, leer o charlar, tenemos un lugar para ti.</p>
+                
+                <div class="contact-item">
+                    <strong>📍 Dirección:</strong> <span>Av. Reforma 123, Centro Histórico.</span>
+                </div>
+                <div class="contact-item">
+                    <strong>✉ Correo:</strong> <span>hola@coffegyal.com</span>
+                </div>
+                <div class="contact-item">
+                    <strong>📞 Teléfono:</strong> <span>(55) 1234 5678</span>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: #fafafa; border-left: 3px solid var(--accent-color);">
+                    <h4>Horario</h4>
+                    <p style="margin:5px 0 0 0;">Lun - Vie: 07:00 AM - 09:00 PM</p>
+                    <p style="margin:0;">Sáb - Dom: 09:00 AM - 10:00 PM</p>
+                </div>
+
+                <a href="https://wa.me/521234567890" target="_blank" class="btn-whatsapp">
+                    📱 Mensaje por WhatsApp
+                </a>
+            </div>
+
+            <div class="form-col">
+                <h3>Escríbenos</h3>
+                <form>
+                    <div class="form-group">
+                        <input type="text" id="nombre" required>
+                        <label for="nombre">Nombre Completo</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" required>
+                        <label for="email">Correo Electrónico</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="mensaje" rows="4" required></textarea>
+                        <label for="mensaje">Tu Mensaje</label>
+                    </div>
+                    <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="mapa-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.538575023961!2d-99.133209685093!3d19.432607786883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f9316d3e8e19%3A0x1c3127e2686866!2sCentro%20Hist%C3%B3rico%20de%20la%20Cdad.%20de%20M%C3%A9xico%2C%20Centro%2C%20Cuauht%C3%A9moc%2C%2006000%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1625680000000!5m2!1ses!2smx" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Coffe Gyal. Hecho con amor y cafeína.</p>
+    </footer>
+
+    <div id="miLightbox" class="lightbox">
+        <span class="close" onclick="cerrarLightbox()">×</span>
+        <img class="lightbox-content" id="imgGrande">
+    </div>
+
+    <script>
+        // 1. Menú Móvil
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            nav.classList.toggle('nav-active');
+        }
+
+        // 2. Lightbox (Zoom Imagen)
+        function abrirLightbox(elementoImg) {
+            var modal = document.getElementById("miLightbox");
+            var imgGrande = document.getElementById("imgGrande");
+            modal.style.display = "flex"; // Flex para centrar verticalmente
+            modal.style.justifyContent = "center";
+            modal.style.alignItems = "center";
+            imgGrande.src = elementoImg.src; 
+        }
+
+        function cerrarLightbox() {
+            document.getElementById("miLightbox").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById("miLightbox");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // 3. Scroll Reveal Animation
+        window.addEventListener('scroll', reveal);
+
+        function reveal(){
+            var reveals = document.querySelectorAll('.reveal');
+
+            for(var i = 0; i < reveals.length; i++){
+                var windowHeight = window.innerHeight;
+                var revealTop = reveals[i].getBoundingClientRect().top;
+                var revealPoint = 150;
+
+                if(revealTop < windowHeight - revealPoint){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        
+        reveal();
+    </script>
+</body>
+</html>
